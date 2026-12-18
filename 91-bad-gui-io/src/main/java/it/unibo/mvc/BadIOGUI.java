@@ -5,6 +5,8 @@ import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.border.Border;
+
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Toolkit;
@@ -17,6 +19,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.List;
 import java.util.Random;
+import java.util.Set;
 
 /**
  * This class is a simple application that writes a random number on a file.
@@ -33,8 +36,9 @@ public class BadIOGUI {
         + File.separator
         + BadIOGUI.class.getSimpleName() + ".txt";
     private static final int PROPORTION = 5;
-    private final Random randomGenerator = new Random();
+    private final Random randomGenerator = new Random();    
     private final JFrame frame = new JFrame(TITLE);
+
 
     /**
      * Creates a new BadIOGUI.
@@ -69,6 +73,35 @@ public class BadIOGUI {
                 }
             }
         );
+        //     ### Ex 01.01
+        // 1. Create a new JPanel
+        // 2. Use an horizontal BoxLayout as layout
+        // 3. Set the new JPanel as the only content of the center of the current BorderLayout
+        // 4. Add the "write" JButton to the new panel
+        // 5. Test your application: it should appear similar, but the button will get smaller
+        // 6. In ``display()``, use JFrame.pack() to resize the frame to the minimum size prior to displaying
+        final JPanel canvas2 = new JPanel();
+        canvas2.setLayout(new BoxLayout(canvas2,BoxLayout.X_AXIS));
+        canvas.remove(write);
+        canvas.add(canvas2,BorderLayout.CENTER);
+        canvas2.add(write);
+        // ### Ex 01.02
+        // 1. Create a new "Read" button
+        // 2. Add it to the JPanel created in ``Ex 01.01``
+        // 3. Test your application. Verify that you can see a new button, but it is useless
+        // 4. Write a new ``ActionListener`` for the new button, in form of anonymous class, that prints a string on terminal (use ``System.out``) when the button is pressed.
+        // 5. Test it
+        JButton read = new JButton();
+        canvas2.add(read);
+        read.addActionListener(new ActionListener() {
+
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                IO.println("TEST STRING");
+            }
+            
+        });        
+
     }
 
     private void display() {
@@ -90,6 +123,7 @@ public class BadIOGUI {
          * on screen. Results may vary, but it is generally the best choice.
          */
         frame.setLocationByPlatform(true);
+        frame.pack();
         /*
          * OK, ready to push the frame onscreen
          */
