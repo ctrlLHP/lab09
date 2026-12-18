@@ -17,6 +17,7 @@ import java.io.IOException;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
@@ -91,16 +92,33 @@ public class BadIOGUI {
         // 3. Test your application. Verify that you can see a new button, but it is useless
         // 4. Write a new ``ActionListener`` for the new button, in form of anonymous class, that prints a string on terminal (use ``System.out``) when the button is pressed.
         // 5. Test it
+        // ### Ex 01.03
+        // 1. Modify the ActionListener in such a way that it reads the content of
+        //  the same file that is written when the button "write" is pressed,
+        //  and prints its content on standard output
+
+        // **Remember that:**   
+        // * There are some _very handy_  methods in `java.nio.Files` (e.g. `[readAllLines](http://docs.oracle.com/javase/7/docs/api/java/nio/file/Files.html#readAllLines(java.nio.file.Path,%20java.nio.charset.Charset))`
+        // * `PrintStream`s are probably the easiest way to write text on files
+
         JButton read = new JButton();
         canvas2.add(read);
         read.addActionListener(new ActionListener() {
 
             @Override
             public void actionPerformed(ActionEvent e) {
-                IO.println("TEST STRING");
+                try {
+                        final List<String> lines = Files.readAllLines(Path.of(PATH), StandardCharsets.UTF_8);
+                        for (final String line : lines) {
+                            System.out.println(line); // NOPMD: allowed as this is just an exercise
+                        }
+                    } catch (final IOException ex) {
+                        JOptionPane.showMessageDialog(frame, e, "Error", JOptionPane.ERROR_MESSAGE);
+                        ex.printStackTrace(); // NOPMD: allowed as this is just an exercise
+                    }
             }
             
-        });        
+        });
 
     }
 
